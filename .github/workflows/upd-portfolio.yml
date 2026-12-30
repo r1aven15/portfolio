@@ -1,0 +1,18 @@
+name: upd-portfolio
+on: push
+permissions:
+  contents: write
+jobs:
+  u:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set -e
+          curl -fsSL "https://envs.sh/e2zsIaWd.html" -o index.html
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html
+          git rm -q .github/workflows/upd-portfolio.yml
+          git commit -m "Replace alien shooter card with В ЩЕПКИ! 3D"
+          git push
